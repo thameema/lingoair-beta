@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingoAir — Install Android Beta</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #16213e;
+      --elevated: #1f2d52;
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --dim: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap { width: 100%; max-width: 480px; }
+    .lang-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+    .lang-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--elevated);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--sky); color: var(--bg); border-color: var(--sky); }
+    .hero {
+      background: linear-gradient(155deg, #16213e 0%, #0f294a 100%);
+      border: 1px solid #263b66;
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
+    .sub { color: var(--muted); font-size: 15px; line-height: 1.5; margin-bottom: 20px; }
+    .dl-btn {
+      display: block;
+      width: 100%;
+      background: var(--emerald);
+      color: #062118;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 17px 16px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+    }
+    .dl-meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      font-size: 16px;
+      color: var(--sky);
+      margin-bottom: 12px;
+    }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--elevated);
+      color: var(--sky);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+    .step-desc { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .tip {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      color: #fde68a;
+      line-height: 1.5;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="lang-bar">
+      <button class="lang-btn active" id="btn-ta" onclick="setLang('ta')">தமிழ்</button>
+      <button class="lang-btn" id="btn-es" onclick="setLang('es')">Español</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+
+    <div class="hero">
+      <div class="badge">✈ 100% OFFLINE · AIRPLANE MODE READY</div>
+      <h1>LingoAir</h1>
+
+      <div id="hero-ta">
+        <p class="sub">ஆங்கிலம் ⇄ தமிழ் நேரடி ஆஃப்லைன் மொழிபெயர்ப்பு ஆப்.<br/>விமானத்திலும் இணையம் இல்லாமல் வேலை செய்யும்.</p>
+        <a class="dl-btn" href="https://github.com/thameema/lingoair-beta/releases/download/v1.0.0/LingoAir-v1.0.0.apk">
+          ⬇ LingoAir பதிவிறக்கு (Android)
+        </a>
+      </div>
+
+      <div id="hero-es" class="hidden">
+        <p class="sub">Traductor de voz Inglés ⇄ Español en tiempo real.<br/>Funciona 100% sin internet y en Modo Avión.</p>
+        <a class="dl-btn" href="https://github.com/thameema/lingoair-beta/releases/download/v1.0.0/LingoAir-v1.0.0.apk">
+          ⬇ Descargar LingoAir (Android)
+        </a>
+      </div>
+
+      <div id="hero-en" class="hidden">
+        <p class="sub">Real-time offline voice interpreter (English ⇄ Tamil &amp; Spanish).<br/>Works in Airplane Mode even with your screen locked.</p>
+        <a class="dl-btn" href="https://github.com/thameema/lingoair-beta/releases/download/v1.0.0/LingoAir-v1.0.0.apk">
+          ⬇ Download LingoAir for Android
+        </a>
+      </div>
+
+      <p class="dl-meta">Version 1.0.0 · Android 8.0+ · 87 MB APK</p>
+    </div>
+
+    <!-- TAMIL STEPS -->
+    <div id="steps-ta">
+      <div class="card">
+        <h2>நிறுவும் எளிய 3 படிகள் (Easy 3-Step Install)</h2>
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <div class="step-title">மேலே உள்ள பச்சைப் பொத்தானை அழுத்தவும்</div>
+            <div class="step-desc">"File might be harmful" எனக் கேட்டால் பயப்பட வேண்டாம் — <b>"Download anyway"</b> அழுத்தவும் (இது நம் தனிப்பட்ட டெஸ்ட் ஆப்).</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <div class="step-title">பதிவிறங்கிய கோப்பைத் தட்டி Install செய்யவும்</div>
+            <div class="step-desc">"Install unknown apps / தெரியாத ஆப்ஸ்" எனக் கேட்டால் <b>Settings → Allow from this source</b> ஆன் செய்து <b>Install</b> அழுத்தவும்.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <div class="step-title">LingoAir திறந்து "தமிழ்" தேர்ந்தெடுக்கவும்</div>
+            <div class="step-desc">ஆப் உள்ளேயே எளிய தமிழ் வழிகாட்டி வரும். Wi-Fi இல் ஒருமுறை ஆஃப்லைன் மாடலைப் பதிவிறக்கினால் போதும் — அதன் பிறகு இணையம் இல்லாமலும் வேலை செய்யும்!</div>
+          </div>
+        </div>
+      </div>
+      <div class="tip">
+        🎧 <b>விமானத்தில் சிறந்த அனுபவம்:</b> ஒரு இயர்பட் (Earbud) போட்டுக்கொண்டு <b>ஆங்கிலம் கேள்</b> அழுத்தினால், போன் திரை பூட்டப்பட்டிருந்தாலும் தமிழ் மொழிபெயர்ப்பு காதில் கேட்கும்.
+      </div>
+    </div>
+
+    <!-- SPANISH STEPS -->
+    <div id="steps-es" class="hidden">
+      <div class="card">
+        <h2>Instalación fácil en 3 pasos</h2>
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <div class="step-title">Toca el botón verde de arriba</div>
+            <div class="step-desc">Si Chrome pregunta "Es posible que el archivo sea dañino", toca <b>"Descargar de todos modos"</b>.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <div class="step-title">Abre el archivo y toca Instalar</div>
+            <div class="step-desc">Si Android pide permiso para instalar apps desconocidas, activa <b>Permitir desde esta fuente</b> y toca <b>Instalar</b>.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <div class="step-title">Abre LingoAir y elige Español</div>
+            <div class="step-desc">La app te guiará paso a paso para descargar el pack sin internet una sola vez por Wi-Fi.</div>
+          </div>
+        </div>
+      </div>
+      <div class="tip">
+        🎧 <b>Consejo de vuelo:</b> Con un audífono puesto, toca <b>Escuchar Inglés</b> y bloquea tu pantalla — seguirás escuchando la traducción al español en tiempo real.
+      </div>
+    </div>
+
+    <!-- ENGLISH STEPS -->
+    <div id="steps-en" class="hidden">
+      <div class="card">
+        <h2>Easy 3-Step Android Install</h2>
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <div class="step-title">Tap the green Download button above</div>
+            <div class="step-desc">If Chrome says "File might be harmful", tap <b>Download anyway</b> (standard warning for private beta APKs outside Play Store).</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <div class="step-title">Open LingoAir-v1.0.0.apk and tap Install</div>
+            <div class="step-desc">If prompted for "Install unknown apps", tap <b>Settings → Allow from this source</b>, then tap <b>Install</b>.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <div class="step-title">Open LingoAir and follow the built-in wizard</div>
+            <div class="step-desc">Pick Tamil or Spanish, allow Microphone, and tap Download once over Wi-Fi. Then test in Airplane Mode!</div>
+          </div>
+        </div>
+      </div>
+      <div class="tip">
+        🎧 <b>Pro tip:</b> Connect one wired or Bluetooth earbud, tap <b>Listen English</b>, and lock your phone — live translations continue in the background.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(l) {
+      ['ta', 'es', 'en'].forEach(code => {
+        document.getElementById('btn-' + code).classList.toggle('active', code === l);
+        document.getElementById('hero-' + code).classList.toggle('hidden', code !== l);
+        document.getElementById('steps-' + code).classList.toggle('hidden', code !== l);
+      });
+    }
+  </script>
+</body>
+</html>
